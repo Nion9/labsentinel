@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labsentinel"
+version = "0.1.0"
+description = "Linux lab infrastructure monitoring and automation (local / SSH / Proxmox)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Minhajul Islam Nion" }]
+keywords = ["monitoring", "linux", "proxmox", "homelab", "sysadmin", "automation"]
+dependencies = []          # core runs on the stdlib
+
+[project.optional-dependencies]
+local   = ["psutil>=5.9"]
+ssh     = ["paramiko>=3.0"]
+proxmox = ["requests>=2.28"]
+config  = ["PyYAML>=6.0"]
+all     = ["psutil>=5.9", "paramiko>=3.0", "requests>=2.28", "PyYAML>=6.0"]
+
+[project.scripts]
+labsentinel = "labsentinel.cli:main"
+
+[tool.setuptools]
+packages = ["labsentinel", "labsentinel.collectors"]
+
+[tool.setuptools.package-data]
+labsentinel = ["web/*"]

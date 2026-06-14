@@ -1,0 +1,18 @@
+# systemd unit — run LabSentinel as a service on your homelab.
+#   sudo cp deploy/labsentinel.service /etc/systemd/system/
+#   sudo systemctl enable --now labsentinel
+[Unit]
+Description=LabSentinel lab infrastructure monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=labsentinel
+WorkingDirectory=/opt/labsentinel
+ExecStart=/usr/bin/python3 -m labsentinel run --config /opt/labsentinel/config.yaml
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

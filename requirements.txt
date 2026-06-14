@@ -1,0 +1,8 @@
+# Runtime dependencies for REAL monitoring modes.
+# The dashboard server, sample mode, store and CLI need none of these
+# (standard library only) — install the ones for the sources you use.
+
+psutil>=5.9      # local collector (--local): real CPU/mem/disk
+paramiko>=3.0    # ssh collector: remote Linux hosts
+requests>=2.28   # proxmox collector: Proxmox VE API
+PyYAML>=6.0      # reading a --config file

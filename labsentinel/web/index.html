@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LabSentinel</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <polyline points="2,16 8,16 11,7 16,25 21,11 24,16 30,16"
+                fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <div class="wordmark">
+      <span class="name">LabSentinel</span>
+      <span class="tag">lab infrastructure monitor</span>
+    </div>
+  </div>
+
+  <div class="status-strip">
+    <div class="live"><span class="dot" id="liveDot"></span><span id="liveText">connecting</span></div>
+    <div class="updated">updated <span id="updated">—</span></div>
+  </div>
+
+  <div class="availability">
+    <div class="avail-head">
+      <span class="eyebrow">fleet availability</span>
+      <span class="avail-num" id="availNum">—</span>
+    </div>
+    <div class="signal-bar"><div class="signal-fill" id="availFill"></div></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<main>
+  <section class="fleet" aria-label="Hosts">
+    <div class="section-label"><span class="eyebrow">hosts</span><span class="rule"></span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <aside class="alerts" aria-label="Alerts">
+    <div class="section-label"><span class="eyebrow">alert feed</span><span class="rule"></span></div>
+    <div class="alert-list" id="alerts">
+      <p class="empty">No active alerts. Fleet nominal.</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span>LabSentinel</span> · stdlib server · polling
+  <span id="pollNote">live</span> · <a href="/api/status">/api/status</a>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

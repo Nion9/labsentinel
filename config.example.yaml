@@ -1,0 +1,41 @@
+# LabSentinel configuration — copy to config.yaml and edit.
+# Run:  labsentinel run --config config.yaml
+
+interval: 5                 # seconds between polls
+db_path: labsentinel.db     # SQLite history + alert log
+
+thresholds:                 # percentages
+  cpu:  { warn: 80, critical: 95 }
+  mem:  { warn: 85, critical: 95 }
+  disk: { warn: 85, critical: 95 }
+
+remediation:
+  auto: false               # if true, auto-restart down services each poll
+
+hosts:
+  # --- remote Linux box over SSH (key auth recommended) ---
+  - type: ssh
+    id: ubuntu-build
+    name: ubuntu-build
+    host: 10.0.0.21
+    user: monitor
+    key_file: ~/.ssh/labsentinel_ed25519
+    role: CI / build VM
+    kind: vm
+    services: [docker, jenkins]
+
+  - type: ssh
+    id: rhel-dut-03
+    name: rhel-dut-03
+    host: 10.0.0.23
+    user: monitor
+    role: Device-under-test
+    services: [sshd, chronyd]
+
+  # --- Proxmox VE cluster (API token; nodes + VMs auto-discovered) ---
+  - type: proxmox
+    host: 10.0.0.10
+    port: 8006
+    token_id: "monitor@pve!labsentinel"
+    token_secret: "REPLACE-WITH-TOKEN-SECRET"
+    verify_tls: false       # self-signed certs are common in a homelab

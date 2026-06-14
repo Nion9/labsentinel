@@ -1,0 +1,13 @@
+services:
+  labsentinel:
+    build: .
+    container_name: labsentinel
+    ports:
+      - "8089:8089"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro    # remove to use --sample
+      - ./data:/app/data
+      - ~/.ssh:/root/.ssh:ro                 # keys for the SSH collector
+    # Real monitoring: point at the mounted config.
+    command: ["python", "-m", "labsentinel", "run", "--config", "config.yaml", "--host", "0.0.0.0"]
+    restart: unless-stopped
